@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Starlight Glow Up">
+<title>Starlight Glow Up 30 Ngày ✨</title>
+<style>
+  :root {
+    --bg-base: #fce4ec;
+    --bg-gradient: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.85) 0%, transparent 45%),
+                   radial-gradient(circle at 85% 25%, rgba(244,143,177,0.45) 0%, transparent 50%),
+                   radial-gradient(circle at 25% 75%, rgba(248,187,208,0.6) 0%, transparent 55%),
+                   radial-gradient(circle at 80% 85%, rgba(255,235,238,0.85) 0%, transparent 50%),
+                   linear-gradient(145deg, #ffdbe7 0%, #f8bbd0 35%, #fce4ec 65%, #f4c2d7 100%);
+    --card-bg: rgba(255, 255, 255, 0.76);
+    --card-border: rgba(255, 255, 255, 0.85);
+    --card-shadow: 0 8px 28px rgba(173, 74, 114, 0.12);
+    --text-main: #4a1c34;
+    --text-sub: #7d4762;
+    --text-muted: #a3738b;
+    --accent: #d85a8a;
+    --accent-soft: #fce4ec;
+    --accent-grad: linear-gradient(135deg, #ec709f 0%, #c84b7d 100%);
+    --nav-bg: rgba(255, 248, 251, 0.88);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --pill-bg: rgba(255, 255, 255, 0.65);
+    --divider: rgba(216, 90, 138, 0.14);
+    --star-color: #ffffff;
+    --water-1: rgba(244, 143, 177, 0.65);
+    --water-2: rgba(236, 112, 159, 0.85);
+    --success: #389e6b;
+    --warn: #d4822a;
+    --danger: #d94662;
+  }
+
+  [data-theme="galaxy"] {
+    --bg-base: #1a0712;
+    --bg-gradient: radial-gradient(circle at 20% 18%, rgba(196, 69, 118, 0.42) 0%, transparent 45%),
+                   radial-gradient(circle at 82% 30%, rgba(236, 128, 169, 0.25) 0%, transparent 48%),
+                   radial-gradient(circle at 30% 78%, rgba(140, 28, 72, 0.5) 0%, transparent 55%),
+                   radial-gradient(circle at 85% 85%, rgba(180, 62, 108, 0.32) 0%, transparent 50%),
+                   linear-gradient(155deg, #16050f 0%, #310d20 35%, #551736 68%, #210815 100%);
+    --card-bg: rgba(45, 14, 30, 0.68);
+    --card-border: rgba(248, 187, 208, 0.22);
+    --card-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+    --text-main: #fff0f6;
+    --text-sub: #eac2d3;
+    --text-muted: #b98ca0;
+    --accent: #f48fb1;
+    --accent-soft: rgba(244, 143, 177, 0.16);
+    --accent-grad: linear-gradient(135deg, #f48fb1 0%, #c94b7d 100%);
+    --nav-bg: rgba(28, 8, 19, 0.88);
+    --input-bg: rgba(34, 10, 23, 0.85);
+    --pill-bg: rgba(65, 22, 44, 0.6);
+    --divider: rgba(248, 187, 208, 0.15);
+    --star-color: #fff5f9;
+    --water-1: rgba(244, 143, 177, 0.45);
+    --water-2: rgba(216, 90, 138, 0.85);
+    --success: #5cd69a;
+    --warn: #f4b362;
+    --danger: #ff7590;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-base);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Dreamy Silk & Galaxy Background */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: var(--bg-gradient);
+    transition: background 0.5s ease;
+  }
+
+  .silk-swirl {
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 35% at 30% 30%, rgba(255,255,255,0.22), transparent 70%),
+      radial-gradient(ellipse 50% 30% at 75% 60%, rgba(255,220,235,0.18), transparent 70%);
+    filter: blur(26px);
+    animation: driftSilk 18s ease-in-out infinite alternate;
+  }
+
+  [data-theme="galaxy"] .silk-swirl {
+    background:
+      radial-gradient(ellipse 65% 32% at 35% 35%, rgba(255, 160, 200, 0.16), transparent 70%),
+      radial-gradient(ellipse 55% 28% at 70% 70%, rgba(218, 94, 144, 0.2), transparent 70%);
+  }
+
+  @keyframes driftSilk {
+    0% { transform: translate(-2%, -2%) rotate(-2deg) scale(1); }
+    100% { transform: translate(3%, 2%) rotate(3deg) scale(1.06); }
+  }
+
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* App Container */
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+    position: relative;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--text-main);
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s ease;
+  }
+
+  .icon-btn:active { transform: scale(0.94); }
+  .icon-btn.square { width: 38px; padding: 0; font-size: 1rem; }
+
+  /* Day Strip */
+  .date-strip-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .date-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .selected-date-label {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .date-header-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mini-pill {
+    border: 1px solid var(--divider);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .day-strip {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+
+  .day-chip {
+    flex: 0 0 auto;
+    min-width: 52px;
+    padding: 7px 6px;
+    border-radius: 14px;
+    background: var(--pill-bg);
+    border: 1px solid transparent;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .day-chip .d-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .day-chip .d-date {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: block;
+    margin: 2px 0;
+  }
+
+  .day-chip .d-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin: 2px auto 0;
+    background: transparent;
+  }
+
+  .day-chip.has-progress .d-dot { background: var(--accent); opacity: 0.55; }
+  .day-chip.done .d-dot { background: var(--success); opacity: 1; }
+  .day-chip.is-today { border-color: var(--accent); }
+
+  .day-chip.active {
+    background: var(--accent-grad);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(216, 90, 138, 0.35);
+    transform: translateY(-1px);
+  }
+  .day-chip.active .d-num,
+  .day-chip.active .d-date { color: #ffffff; }
+  .day-chip.active .d-dot { background: #ffffff; opacity: 0.95; }
+
+  /* Glass Card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Pinned Adjustment Banner */
+  .pinned-card {
+    background: linear-gradient(135deg, rgba(236, 112, 159, 0.22), rgba(255, 255, 255, 0.65));
+    border: 1.5px solid var(--accent);
+    border-radius: 20px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
+  }
+  [data-theme="galaxy"] .pinned-card {
+    background: linear-gradient(135deg, rgba(244, 143, 177, 0.22), rgba(45, 14, 30, 0.85));
+  }
+  .pinned-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .pinned-text {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: var(--text-main);
+    white-space: pre-line;
+  }
+  .btn-clear-pin {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  /* Hero Progress */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+  }
+
+  .ring-svg {
+    width: 96px;
+    height: 96px;
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: none;
+    stroke: var(--divider);
+    stroke-width: 9;
+  }
+
+  .ring-fg {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 9;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+  }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-pct { font-size: 1.25rem; font-weight: 800; }
+  .ring-lbl { font-size: 0.66rem; color: var(--text-muted); font-weight: 700; }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .week-tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-focus {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .stat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .stat-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 10px;
+    background: var(--pill-bg);
+    color: var(--text-sub);
+  }
+
+  /* Water Tracker */
+  .water-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--divider);
+    background: var(--pill-bg);
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .water-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, var(--water-1) 0%, var(--water-2) 100%);
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+  }
+
+  .water-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .water-amount {
+    font-size: 1.45rem;
+    font-weight: 900;
+  }
+
+  .water-target {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .water-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .w-btn {
+    border: 1px solid var(--divider);
+    background: var(--input-bg);
+    color: var(--text-main);
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.12s ease;
+  }
+  .w-btn:active { transform: scale(0.95); }
+  .w-btn span { display: block; font-size: 0.65rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+  /* Checklist */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    background: var(--pill-bg);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .check-item.checked {
+    opacity: 0.75;
+    border-color: var(--divider);
+  }
+
+  .check-box {
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    font-size: 0.8rem;
+    color: transparent;
+    background: transparent;
+    transition: all 0.2s ease;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .check-body { flex: 1; min-width: 0; }
+  .check-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .check-item.checked .check-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .check-sub {
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  .del-task-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 2px 6px;
+    cursor: pointer;
+  }
+
+  .inline-add {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .text-input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--divider);
+    background: var(--input-bg);
+    color: var(--text-main);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .text-input:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .primary-btn {
+    border: none;
+    background: var(--accent-grad);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 10px 15px;
+    border-radius: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(216, 90, 138, 0.3);
+    transition: transform 0.15s ease;
+  }
+  .primary-btn:active { transform: scale(0.96); }
+
+  .secondary-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 9px 13px;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: var(--pill-bg);
+    font-size: 0.82rem;
+    align-items: start;
+  }
+  .tl-time { font-weight: 800; color: var(--accent); font-size: 0.76rem; padding-top: 2px; }
+  .tl-desc { line-height: 1.4; color: var(--text-main); }
+  .tl-note { display: block; font-size: 0.73rem; color: var(--text-sub); margin-top: 2px; }
+
+  /* Journal tags */
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .mood-tag {
+    border: 1px solid var(--divider);
+    background: var(--pill-bg);
+    color: var(--text-sub);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mood-tag.active {
+    background: var(--accent-grad);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* Workout & Timer */
+  .seg-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    border: 1px solid var(--divider);
+    background: var(--pill-bg);
+    color: var(--text-sub);
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--accent-grad);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .timer-display {
+    text-align: center;
+    padding: 16px 10px;
+    border-radius: 18px;
+    background: var(--pill-bg);
+    margin-bottom: 10px;
+  }
+  .timer-clock {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 10px;
+  }
+  .timer-presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .ex-card {
+    padding: 11px 12px;
+    border-radius: 15px;
+    background: var(--pill-bg);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .ex-name { font-size: 0.88rem; font-weight: 800; }
+  .ex-meta { font-size: 0.76rem; color: var(--text-sub); margin-top: 2px; line-height: 1.35; }
+
+  /* Budget */
+  .budget-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .b-box {
+    background: var(--pill-bg);
+    padding: 12px;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .b-lbl { font-size: 0.72rem; color: var(--text-sub); font-weight: 700; }
+  .b-val { font-size: 1.15rem; font-weight: 900; margin-top: 4px; color: var(--accent); }
+
+  .expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: 13px;
+    background: var(--pill-bg);
+    margin-bottom: 6px;
+    font-size: 0.83rem;
+  }
+
+  /* Skincare / Guide Accordions */
+  .guide-block {
+    padding: 11px 12px;
+    border-radius: 15px;
+    background: var(--pill-bg);
+    margin-bottom: 8px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .guide-block strong { color: var(--accent); }
+  .guide-block ul { padding-left: 17px; margin-top: 5px; }
+  .guide-block li { margin-bottom: 4px; }
+
+  /* AI / Advisor Chat */
+  .chip-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .prompt-chip {
+    border: 1px solid var(--divider);
+    background: var(--pill-bg);
+    color: var(--text-main);
+    padding: 7px 11px;
+    border-radius: 14px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .prompt-chip:active { transform: scale(0.97); }
+
+  .chat-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 390px;
+    overflow-y: auto;
+    padding-right: 2px;
+    margin-bottom: 12px;
+  }
+  .msg {
+    max-width: 92%;
+    padding: 11px 13px;
+    border-radius: 17px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--accent-grad);
+    color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+  .msg.bot {
+    align-self: flex-start;
+    background: var(--pill-bg);
+    border: 1px solid var(--divider);
+    color: var(--text-main);
+    border-bottom-left-radius: 5px;
+  }
+  .pin-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--divider);
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 520px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--card-border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    z-index: 40;
+  }
+
+  .nav-item {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border-radius: 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-item .n-ico { font-size: 1.25rem; line-height: 1; }
+  .nav-item.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Tab Pages */
+  .tab-page { display: none; animation: fadeIn 0.22s ease; }
+  .tab-page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 5, 14, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--bg-base);
+    background-image: var(--bg-gradient);
+    border-top-left-radius: 26px;
+    border-top-right-radius: 26px;
+    padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--card-border);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.25);
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .cal-cell {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .cal-cell.active { border: 2px solid var(--accent); }
+  .cal-cell .c-d { font-size: 0.7rem; font-weight: 800; color: var(--accent); }
+  .cal-cell .c-dt { font-size: 0.74rem; font-weight: 700; margin: 2px 0; }
+  .cal-cell .c-pct { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; }
+
+  /* Sparkle burst */
+  .sparkle-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 14px;
+    animation: popSparkle 0.75s ease-out forwards;
+  }
+  @keyframes popSparkle {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3); }
+  }
+
+  .toast {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: var(--accent-grad);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+<div class="silk-swirl"></div>
+<canvas id="starfield"></canvas>
+<div class="toast" id="toast"></div>
+
+<div class="app-shell">
+  <!-- Top Header -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-title">✨ Starlight Glow Up</div>
+      <div class="brand-sub" id="headerSubtitle">Hành trình 30 ngày tỏa sáng</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Ngân Hà</button>
+      <button class="icon-btn square" onclick="openSettings()" aria-label="Cài đặt">⚙️</button>
+    </div>
+  </header>
+
+  <!-- 30-Day Date Strip -->
+  <section class="date-strip-wrap">
+    <div class="date-header-row">
+      <div class="selected-date-label" id="selectedDateLabel">Ngày 1 • Hôm nay</div>
+      <div class="date-header-btns">
+        <button class="mini-pill" onclick="openModal('calendarModal')">📅 Lịch 30 ngày</button>
+        <button class="mini-pill" onclick="openModal('roadmapModal')">🗺️ 4 Tuần</button>
+      </div>
+    </div>
+    <div class="day-strip" id="dayStrip"></div>
+  </section>
+
+  <!-- TAB 1: HÔM NAY -->
+  <main id="tab-today" class="tab-page active">
+    <!-- Pinned Daily Adjustment -->
+    <div id="pinnedContainer"></div>
+
+    <!-- Hero Progress -->
+    <section class="card">
+      <div class="hero-grid">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+            <circle class="ring-fg" id="progressRing" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="progressPct">0%</span>
+            <span class="ring-lbl">Hôm nay</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="week-tag" id="weekTag">TUẦN 1 • XẢ TÍCH NƯỚC</div>
+          <div class="hero-focus" id="weekFocusText">Uống đủ 2L nước, cắt đồ ăn vặt mặn, ăn 1 quả chuối & ngủ lúc 23:00.</div>
+          <div class="stat-pills">
+            <span class="stat-pill" id="streakPill">🔥 Chuỗi: 0 ngày</span>
+            <span class="stat-pill" id="workoutDayPill">🧘‍♀️ Giãn cơ 10p</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Water Tracker -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">💧 Nước lọc xả tích nước</div>
+        <span class="badge" id="waterBadge">0 / 2000 ml</span>
+      </div>
+      <div class="water-box">
+        <div class="water-fill" id="waterFill" style="height:0%"></div>
+        <div class="water-content">
+          <div class="water-amount" id="waterAmount">0 ml</div>
+          <div class="water-target" id="waterHint">Mục tiêu: 1.800 – 2.000 ml trước 21h</div>
+        </div>
+      </div>
+      <div class="water-btns">
+        <button class="w-btn" onclick="addWater(300, event)">+300ml<span>Sáng dậy</span></button>
+        <button class="w-btn" onclick="addWater(500, event)">+500ml<span>Ca sáng</span></button>
+        <button class="w-btn" onclick="addWater(500, event)">+500ml<span>Ca chiều</span></button>
+        <button class="w-btn" onclick="addWater(200, event)">+200ml<span>Buổi tối</span></button>
+      </div>
+      <div style="text-align:right; margin-top:6px;">
+        <button class="mini-pill" onclick="addWater(-100)">-100ml sửa lại</button>
+      </div>
+    </section>
+
+    <!-- Daily Checklist -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">🌸 Checklist hôm nay</div>
+        <span class="badge" id="checkCountBadge">0/8 việc</span>
+      </div>
+      <div class="check-list" id="checklistContainer"></div>
+      <div class="inline-add">
+        <input type="text" class="text-input" id="customTaskInput" placeholder="Thêm việc riêng cho ngày này...">
+        <button class="primary-btn" onclick="addCustomTask()">+ Thêm</button>
+      </div>
+    </section>
+
+    <!-- Daily Schedule -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">⏰ Lịch sinh hoạt chuẩn</div>
+        <button class="mini-pill" onclick="toggleTimeline()" id="toggleTlBtn">Thu gọn</button>
+      </div>
+      <div class="timeline" id="timelineContainer"></div>
+    </section>
+
+    <!-- End of Day Check-in -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">🌙 Nhật ký & Check-in cuối ngày</div>
+        <span class="badge" id="journalSavedBadge">Tự động lưu</span>
+      </div>
+      <div class="tag-group" id="moodTagGroup"></div>
+      <textarea id="journalNote" rows="3" placeholder="Ghi nhanh hôm nay mặt có bớt sưng không, da vùng chữ T thế nào, mấy giờ đi ngủ..."></textarea>
+    </section>
+  </main>
+
+  <!-- TAB 2: TẬP & HỌC -->
+  <main id="tab-workout" class="tab-page">
+    <!-- Timer Tool -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">⏱️ Đồng hồ Tập, Massage & Học 45/10</div>
+        <span class="badge" id="pomoCountBadge">0 phiên học</span>
+      </div>
+      <div class="timer-display">
+        <div style="font-size:0.78rem; font-weight:700; color:var(--accent);" id="timerModeLabel">Massage giảm sưng mặt sáng</div>
+        <div class="timer-clock" id="timerClock">03:00</div>
+        <div class="timer-presets">
+          <button class="mini-pill" onclick="setTimer(30, 'Plank / Hiệp tập (30s)')">30s Tập</button>
+          <button class="mini-pill" onclick="setTimer(45, 'Nghỉ giữa hiệp / Plank (45s)')">45s</button>
+          <button class="mini-pill" onclick="setTimer(180, 'Massage giảm sưng mặt (3 phút)')">3p Mặt</button>
+          <button class="mini-pill" onclick="setTimer(2700, 'Pomodoro Học tập trung (45p)', true)">45p Học</button>
+          <button class="mini-pill" onclick="setTimer(600, 'Nghỉ giải lao Pomodoro (10p)')">10p Nghỉ</button>
+        </div>
+        <div class="timer-controls">
+          <button class="primary-btn" id="timerStartBtn" onclick="toggleTimer()">▶ Bắt đầu</button>
+          <button class="secondary-btn" onclick="resetTimer()">↺ Đặt lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workout Plan -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">💪 Lịch tập không dụng cụ tại nhà</div>
+        <span class="badge" id="todayWkHint">Theo ngày chọn</span>
+      </div>
+      <div class="seg-tabs">
+        <button class="seg-btn" id="wkBtn-tue" onclick="selectWorkoutView('tue')">Thứ 3<br><small>35p</small></button>
+        <button class="seg-btn" id="wkBtn-fri" onclick="selectWorkoutView('fri')">Thứ 6<br><small>35p</small></button>
+        <button class="seg-btn" id="wkBtn-sat" onclick="selectWorkoutView('sat')">Thứ 7<br><small>45p</small></button>
+        <button class="seg-btn" id="wkBtn-rest" onclick="selectWorkoutView('rest')">Ngày khác<br><small>10p</small></button>
+      </div>
+      <div id="workoutListContainer"></div>
+    </section>
+
+    <!-- Face Massage -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">✨ Massage gọn mặt 3 phút buổi sáng</div>
+        <button class="mini-pill" onclick="setTimer(180, 'Massage giảm sưng mặt (3 phút)'); window.scrollTo({top:0,behavior:'smooth'});">Bật 3p</button>
+      </div>
+      <div class="guide-block">
+        <strong>Nguyên tắc vàng cho da có mụn viêm:</strong> Chỉ thực hiện khi mặt đang ẩm toner/sữa rửa mặt trơn, lực thật nhẹ, <strong>tuyệt đối không miết đè lên nốt mụn viêm</strong>.
+        <ul>
+          <li><strong>Bước 1 (45s):</strong> Dùng 2 ngón trỏ & giữa vuốt nhẹ từ cánh mũi men theo gò má ra mang tai (6–8 lần).</li>
+          <li><strong>Bước 2 (45s):</strong> Gập nhẹ đốt ngón tay kẹp dọc xương hàm, vuốt từ cằm lên dái tai (6–8 lần).</li>
+          <li><strong>Bước 3 (45s):</strong> Vuốt dọc từ sau tai xuống hai bên cổ đến hõm xương quai xanh để dẫn lưu nước tích tụ.</li>
+          <li><strong>Bước 4 (45s):</strong> Áp nhẹ ngón áp út quanh hốc mắt (không kéo căng da) để giảm bọng và thâm mắt.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB 3: DA, TÓC & 20K -->
+  <main id="tab-care" class="tab-page">
+    <!-- Budget 20k/day -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">🐷 Sổ ngân sách 20k/ngày</div>
+        <span class="badge">Quỹ 600k/tháng</span>
+      </div>
+      <div class="budget-summary">
+        <div class="b-box">
+          <div class="b-lbl">Còn lại hôm nay</div>
+          <div class="b-val" id="budgetTodayLeft">20.000đ</div>
+        </div>
+        <div class="b-box">
+          <div class="b-lbl">Tiền dư tích lũy 30 ngày</div>
+          <div class="b-val" id="budgetMonthSaved">600.000đ</div>
+        </div>
+      </div>
+      <div class="chip-scroll">
+        <button class="prompt-chip" onclick="quickExpense('Chuối (xả tích nước)', 7000)">🍌 Chuối 7k</button>
+        <button class="prompt-chip" onclick="quickExpense('Sữa chua không đường', 6000)">🥛 Sữa chua 6k</button>
+        <button class="prompt-chip" onclick="quickExpense('Dưa chuột tươi', 5000)">🥒 Dưa chuột 5k</button>
+        <button class="prompt-chip" onclick="quickExpense('Bông tẩy trang mềm', 45000)">☁️ Bông tẩy trang 45k</button>
+        <button class="prompt-chip" onclick="quickExpense('Gel chấm mụn nhà thuốc', 150000)">💊 Chấm mụn 150k</button>
+        <button class="prompt-chip" onclick="quickExpense('Kem ủ / dưỡng ngọn tóc', 120000)">🎀 Ủ tóc 120k</button>
+      </div>
+      <div class="inline-add" style="margin-top:4px; margin-bottom:10px;">
+        <input type="text" class="text-input" id="expName" placeholder="Tên khoản chi...">
+        <input type="number" class="text-input" id="expAmt" placeholder="VNĐ (vd 7000)" style="max-width:120px;">
+        <button class="primary-btn" onclick="addExpense()">Lưu</button>
+      </div>
+      <div id="expenseList"></div>
+    </section>
+
+    <!-- Skincare Guide -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">🫧 Chu trình Da hỗn hợp dầu chữ T & Mụn</div>
+      </div>
+      <div class="guide-block">
+        <strong>Lưu ý riêng cho bộ Ohui đang có:</strong> Kem dưỡng ẩm Ohui thường khá giàu ẩm → <strong>chỉ thoa 1 lớp rất mỏng ở 2 bên má khô</strong>, tránh bôi dày lên vùng chữ T (trán, mũi, cằm) và các nốt mụn viêm để giảm bí bít tắc.
+      </div>
+      <div class="guide-block">
+        <strong>☀️ Buổi sáng (06:25):</strong>
+        <ul>
+          <li>Rửa mặt nhẹ với nước mát / lượng nhỏ sữa rửa mặt + massage giảm sưng 3 phút.</li>
+          <li>Toner Ohui vỗ nhẹ làm dịu da.</li>
+          <li>Thoa kem chống nắng đủ lượng (cách mắt nhẹ nếu hay cay mắt).</li>
+        </ul>
+      </div>
+      <div class="guide-block">
+        <strong>🌙 Buổi tối (Ngay khi đi học về ~17:45):</strong>
+        <ul>
+          <li>Tẩy trang kỹ cho đến khi miếng bông trắng sạch (đặc biệt 2 bên cánh mũi & chân tóc).</li>
+          <li>Rửa mặt 45–60 giây, thấm khô bằng khăn giấy sạch dùng 1 lần.</li>
+          <li>Toner Ohui → Chấm mụn viêm (Benzoyl Peroxide 2,5%) hoặc bôi mỏng trị mụn ẩn (Adapalene 0,1% cách ngày buổi tối) → Kem dưỡng mỏng chỉ ở vùng má khô.</li>
+          <li><strong>Thói quen 0đ:</strong> Thay vỏ gối mỗi tuần, không chống tay lên cằm khi học, không tự nặn mụn viêm.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Hair & Nutrition -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">🎀 Tóc khô nhuộm & Cơm gia đình</div>
+      </div>
+      <div class="guide-block">
+        <strong>Tóc nhuộm mềm mượt hơn:</strong>
+        <ul>
+          <li>Gội nước mát hoặc ấm nhẹ (tránh nước nóng làm khô xơ và nhanh trôi màu).</li>
+          <li>Thấm nước nhẹ bằng khăn mềm, không vò mạnh, không chải khi tóc ướt sũng.</li>
+          <li>Chỉ thoa dầu xả / kem ủ (2 lần/tuần) cách chân tóc 5–7cm để tránh bết da đầu và mụn trán.</li>
+        </ul>
+      </div>
+      <div class="guide-block">
+        <strong>Ăn cơm nhà gọn mặt & dáng săn:</strong>
+        <ul>
+          <li><strong>Thứ tự ăn:</strong> Rau xanh trước → Đạm (thịt nạc, cá, trứng, đậu phụ) → Cơm đủ no 80%.</li>
+          <li><strong>Cắt muối ẩn:</strong> Giảm chan nước kho mặn, ít chấm nước mắm/tương ớt, cắt hoàn toàn snack mặn.</li>
+          <li><strong>1 quả chuối/ngày (xế chiều):</strong> Bổ sung kali giúp thận thải muối & giảm sưng mặt sáng hôm sau.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB 4: HỎI & ĐIỀU CHỈNH TRONG NGÀY -->
+  <main id="tab-ask" class="tab-page">
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">✨ Trợ lý Điều Chỉnh Trong Ngày</div>
+        <span class="badge" id="askDateBadge">Ngày 1</span>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-sub); margin-bottom:10px; line-height:1.45;">
+        Hôm nay có lịch đột xuất, đi học về muộn, lỡ ăn mặn hay mệt không tập nổi? Chọn nhanh tình huống hoặc nhập câu hỏi, mình sẽ lên phương án chữa cháy khớp ngay tiến độ ngày bạn đang xem — bấm <strong>Ghim</strong> để gắn lên đầu trang Hôm Nay.
+      </p>
+
+      <div class="chip-scroll">
+        <button class="prompt-chip" onclick="askPreset('Hôm nay mình đi học về muộn và nhiều bài tập quá, nên sắp xếp lại lịch tối thế nào?')">📚 Về muộn / nhiều bài</button>
+        <button class="prompt-chip" onclick="askPreset('Hôm nay mình lỡ ăn đồ ăn vặt mặn và đồ chiên rán, phải chữa cháy giảm tích nước sao?')">🍟 Lỡ ăn mặn / chiên</button>
+        <button class="prompt-chip" onclick="askPreset('Hôm nay mình mệt / đau người không tập nổi buổi tập chính, có nên nghỉ không?')">😴 Mệt không tập nổi</button>
+        <button class="prompt-chip" onclick="askPreset('Sáng nay mặt hơi sưng và mới nổi thêm mụn viêm đỏ, hôm nay skincare sao?')">🫧 Mặt sưng / mụn mới</button>
+        <button class="prompt-chip" onclick="askPreset('Mình quên uống nước gần cả buổi sáng, giờ uống bù thế nào để tối không sưng mắt?')">💧 Quên uống nước</button>
+        <button class="prompt-chip" onclick="askPreset('Hôm nay có hẹn đi chơi / ăn ngoài với bạn bè, chọn món sao cho không phá kế hoạch?')">🧋 Đi chơi / ăn ngoài</button>
+        <button class="prompt-chip" onclick="askPreset('Tối nay lỡ thức khuya quá 23h30, sáng mai cứu quầng thâm mắt thế nào?')">🌙 Lỡ thức khuya</button>
+        <button class="prompt-chip" onclick="askPreset('Hôm nay mình lỡ tiêu lố ngân sách 20k rồi, cân đối lại sao?')">💸 Lỡ tiêu lố 20k</button>
+      </div>
+
+      <div class="chat-feed" id="chatFeed"></div>
+
+      <div class="inline-add">
+        <input type="text" class="text-input" id="askInput" placeholder="Nhập thay đổi trong ngày của bạn..." onkeydown="if(event.key==='Enter') handleAskSubmit()">
+        <button class="primary-btn" onclick="handleAskSubmit()">Hỏi ✨</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-today" onclick="switchTab('today')">
+    <span class="n-ico">🌸</span><span>Hôm nay</span>
+  </button>
+  <button class="nav-item" id="nav-workout" onclick="switchTab('workout')">
+    <span class="n-ico">💪</span><span>Tập & Học</span>
+  </button>
+  <button class="nav-item" id="nav-care" onclick="switchTab('care')">
+    <span class="n-ico">🫧</span><span>Da & 20k</span>
+  </button>
+  <button class="nav-item" id="nav-ask" onclick="switchTab('ask')">
+    <span class="n-ico">✨</span><span>Điều chỉnh</span>
+  </button>
+</nav>
+
+<!-- Calendar Modal -->
+<div class="modal-backdrop" id="calendarModal" onclick="closeModalOnBg(event, 'calendarModal')">
+  <div class="modal-sheet">
+    <div class="card-title-row">
+      <div class="card-title">📅 Toàn cảnh 30 ngày Glow Up</div>
+      <button class="mini-pill" onclick="closeModal('calendarModal')">Đóng ✕</button>
+    </div>
+    <p style="font-size:0.78rem; color:var(--text-sub);">Chạm vào bất kỳ ngày nào để xem hoặc cập nhật tiến độ ngày đó.</p>
+    <div class="cal-grid" id="calendarGrid"></div>
+  </div>
+</div>
+
+<!-- Roadmap 4 Weeks Modal -->
+<div class="modal-backdrop" id="roadmapModal" onclick="closeModalOnBg(event, 'roadmapModal')">
+  <div class="modal-sheet">
+    <div class="card-title-row">
+      <div class="card-title">🗺️ Lộ trình 4 tuần (1m60 • 52kg)</div>
+      <button class="mini-pill" onclick="closeModal('roadmapModal')">Đóng ✕</button>
+    </div>
+    <div class="guide-block">
+      <strong>Tuần 1 (Ngày 1–7) • Xả tích nước & Thiết lập nhịp:</strong>
+      Nâng nước từ 2 cốc lên 1,8–2L/ngày; cắt hoàn toàn đồ ăn vặt mặn; ăn 1 quả chuối/ngày; đẩy giờ ngủ lên 23:00.
+    </div>
+    <div class="guide-block">
+      <strong>Tuần 2 (Ngày 8–14) • Vào guồng tập & Làm dịu da:</strong>
+      Tập đều 3 buổi chính (T3, T6, T7); massage giảm sưng mặt 3 phút mỗi sáng; chỉ thoa dưỡng ẩm Ohui mỏng ở má khô; ủ ngọn tóc 2 lần/tuần.
+    </div>
+    <div class="guide-block">
+      <strong>Tuần 3 (Ngày 15–21) • Tăng độ săn cơ & Tối ưu học:</strong>
+      Tăng số lần lặp bài tập thêm 20–25%; áp dụng Pomodoro 45/10 để ngủ lúc 22:45; giữ thứ tự ăn Rau → Đạm → Cơm.
+    </div>
+    <div class="guide-block">
+      <strong>Tuần 4 (Ngày 22–30) • Siết nét & Tự động hóa:</strong>
+      Giữ ổn định toàn bộ nhịp sinh hoạt; kiểm tra độ gọn khuôn mặt buổi sáng, tình trạng mụn ẩn/viêm, vòng eo và độ mềm mượt ngọn tóc.
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-backdrop" id="settingsModal" onclick="closeModalOnBg(event, 'settingsModal')">
+  <div class="modal-sheet">
+    <div class="card-title-row">
+      <div class="card-title">⚙️ Cài đặt ứng dụng</div>
+      <button class="mini-pill" onclick="closeModal('settingsModal')">Đóng ✕</button>
+    </div>
+    <div class="guide-block">
+      <strong>Ngày bắt đầu (Ngày 1):</strong>
+      <input type="date" class="text-input" id="startDateInput" style="margin-top:8px;" onchange="updateStartDate(this.value)">
+    </div>
+    <div class="guide-block">
+      <strong>Giao diện hiển thị:</strong>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="secondary-btn" style="flex:1;" onclick="setTheme('dreamy')">🌸 Hồng Mộng Mơ</button>
+        <button class="secondary-btn" style="flex:1;" onclick="setTheme('galaxy')">🌌 Ngân Hà Hồng</button>
+      </div>
+    </div>
+    <div class="guide-block">
+      <strong>Sao lưu / Khôi phục dữ liệu:</strong>
+      <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+        <button class="secondary-btn" onclick="exportBackup()">⬇️ Tải file sao lưu</button>
+        <label class="secondary-btn" style="display:inline-flex; align-items:center;">
+          ⬆️ Khôi phục
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
+        </label>
+        <button class="secondary-btn" style="color:var(--danger); border-color:var(--danger);" onclick="resetAllData()">🗑️ Xóa làm lại</button>
+      </div>
+    </div>
+    <div style="font-size:0.74rem; color:var(--text-muted); text-align:center; margin-top:6px;">
+      Dữ liệu lưu hoàn toàn riêng tư trên máy của bạn và chạy mượt cả khi không có mạng ✨
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'starlight_glowup_30_v1';
+const DAYS_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const DAYS_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+const WEEK_INFO = [
+  { tag: 'TUẦN 1 • XẢ TÍCH NƯỚC', focus: 'Nâng nước lên 1,8–2L/ngày, cắt đồ ăn vặt mặn, ăn 1 quả chuối & ngủ lúc 23:00.' },
+  { tag: 'TUẦN 2 • VÀO GUỒNG & DỊU DA', focus: 'Tập đủ T3–T6–T7, massage gọn mặt 3p sáng, thoa Ohui mỏng vùng má & ủ tóc 2 lần/tuần.' },
+  { tag: 'TUẦN 3 • SĂN CƠ & HỌC TẬP TRUNG', focus: 'Tăng 20% số lần lặp bài tập, học tối Pomodoro 45/10 & lên giường trước 22:45.' },
+  { tag: 'TUẦN 4 • SIẾT NÉT & TỎA SÁNG', focus: 'Duy trì đều toàn bộ thói quen và cảm nhận sự thay đổi ở đường nét khuôn mặt, vóc dáng & làn da.' }
+];
+
+const WORKOUTS = {
+  tue: {
+    title: 'Thứ Ba (12:45–13:20 • 35 phút) — Thân dưới & Bụng',
+    note: 'Ăn trưa xong nghỉ ít nhất 45 phút rồi tập (hoặc tập 12:00–12:30 rồi ăn). Thực hiện 3 hiệp, nghỉ 45 giây giữa hiệp.',
+    items: [
+      { name: 'Squat (Ngồi xổm)', reps: '15 lần × 3 hiệp', tip: 'Đẩy hông ra sau như ngồi ghế, đầu gối mở cùng hướng mũi chân, hít xuống – thở lên.' },
+      { name: 'Reverse Lunge (Chùng chân lùi)', reps: '10 lần/chân × 3 hiệp', tip: 'Bước chân lùi kiểm soát để đỡ áp lực gối, giữ lưng thẳng và siết nhẹ bụng.' },
+      { name: 'Glute Bridge (Nâng hông)', reps: '15 lần × 3 hiệp', tip: 'Nằm ngửa co gối, ấn gót nâng hông siết mông 1 giây ở đỉnh, không ưỡn quá mức thắt lưng.' },
+      { name: 'Dead Bug (Siết cơ bụng sâu)', reps: '12 lần luân phiên × 3 hiệp', tip: 'Ép sát thắt lưng xuống sàn, duỗi tay và chân đối diện thật chậm.' },
+      { name: 'Plank cơ bản', reps: '30–45 giây × 3 hiệp', tip: 'Thân tạo thành đường thẳng, không võng lưng, hít thở đều.', timer: 40 }
+    ]
+  },
+  fri: {
+    title: 'Thứ Sáu (12:45–13:20 • 35 phút) — Toàn thân & Đốt mỡ',
+    note: 'Thực hiện 3 hiệp liên hoàn, nghỉ 45 giây sau mỗi hiệp. Uống từng ngụm nước nhỏ giữa giờ.',
+    items: [
+      { name: 'Chống đẩy quỳ gối (hoặc tường)', reps: '10–12 lần × 3 hiệp', tip: 'Khép khuỷu tay góc ~45 độ, siết bụng, hạ ngực chậm có kiểm soát.' },
+      { name: 'Superman giữ lưng thẳng', reps: '15 lần × 3 hiệp', tip: 'Nằm sấp nâng nhẹ ngực & chân, giúp mở vai gù do ngồi học và thanh thoát cổ.' },
+      { name: 'Stepping / Jumping Jacks', reps: '40 giây × 3 hiệp', tip: 'Nếu tầng dưới cần êm, bước ngang nhanh (Stepping Jacks) vẫn đốt mỡ rất tốt.', timer: 40 },
+      { name: 'Mountain Climbers chậm', reps: '20 lần (10/chân) × 3 hiệp', tip: 'Kéo gối về ngực có kiểm soát, giữ hông ổn định không nhún cao.' },
+      { name: 'Side Plank (Plank nghiêng)', reps: '20 giây/bên × 3 hiệp', tip: 'Siết eo hai bên để tạo đường nét vòng eo gọn gàng.', timer: 20 }
+    ]
+  },
+  sat: {
+    title: 'Chiều Thứ Bảy (45 phút) — Siết cơ Pilates & Giãn cơ sâu',
+    note: 'Buổi tập vàng của tuần: giúp dáng thanh thoát, siết bụng – đùi trong và giải phóng mỏi cổ vai gáy.',
+    items: [
+      { name: 'Pilates Hundred & Toe Taps', reps: '10 phút', tip: 'Siết cơ lõi sâu giúp phẳng bụng mà không làm to eo.' },
+      { name: 'Side-Lying Leg Lifts (Đá chân nghiêng)', reps: '15 lần/bên × 2 hiệp', tip: 'Làm săn đùi ngoài và đùi trong, động tác chậm cảm nhận cơ.' },
+      { name: 'Bird-Dog (Chó chim giữ thăng bằng)', reps: '12 lần/bên × 2 hiệp', tip: 'Duỗi tay và chân đối diện giữ 2 giây, chỉnh tư thế cột sống rất tốt.' },
+      { name: 'Giãn cơ cổ – vai – mở ngực sâu', reps: '15 phút cuối', tip: 'Tư thế Em bé, Mèo–Bò, xoay vai mở ngực giúp viền hàm & cổ thon dài hơn.' }
+    ]
+  },
+  rest: {
+    title: 'Ngày hồi phục (T2, T4, T5, CN) — 10 phút giãn cơ',
+    note: 'Tranh thủ trong 30 phút rảnh buổi tối (22:00) để giải tỏa căng cứng do ngồi học cả ngày.',
+    items: [
+      { name: 'Xoay cổ chậm & kéo giãn cơ thang', reps: '2 phút', tip: 'Nghiêng đầu nhẹ sang mỗi bên 20 giây, hạ thấp vai đối diện.' },
+      { name: 'Mở ngực cửa / Đan tay sau lưng', reps: '3 phút', tip: 'Khắc phục tư thế cổ rùa và vai khom khi cúi đọc sách.' },
+      { name: 'Tư thế Mèo – Bò (Cat–Cow) & Em bé', reps: '3 phút', tip: 'Thả lỏng lưng dưới và giúp dễ chìm vào giấc ngủ sâu trước 23h.' },
+      { name: 'Gác chân lên tường (Legs Up the Wall)', reps: '2–5 phút', tip: 'Giảm tích nước ở chân và thư giãn hệ thần kinh cực tốt trước khi ngủ.', timer: 180 }
+    ]
+  }
+};
+
+const MOOD_TAGS = [
+  '✨ Mặt gọn hơn',
+  '🫧 Da dịu ít dầu',
+  '🍌 Đủ nước & chuối',
+  '📚 Học tập trung',
+  '😴 Ngủ sớm trước 23h',
+  '🎈 Hơi sưng / mệt'
+];
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function defaultState() {
+  return {
+    startDate: getTodayStr(),
+    theme: 'dreamy',
+    selectedDay: 1,
+    timelineCollapsed: false,
+    days: {}, // keyed by 1..30
+    chatHistory: []
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function getDateForDay(dayIdx) {
+  const parts = state.startDate.split('-').map(Number);
+  const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  dt.setDate(dt.getDate() + (dayIdx - 1));
+  return dt;
+}
+
+function formatDateShort(dt) {
+  return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}`;
+}
+
+function formatDateFull(dt) {
+  return `${DAYS_VI[dt.getDay()]}, ${formatDateShort(dt)}/${dt.getFullYear()}`;
+}
+
+function getWorkoutKeyForDate(dt) {
+  const dow = dt.getDay(); // 0=CN, 2=T3, 5=T6, 6=T7
+  if (dow === 2) return 'tue';
+  if (dow === 5) return 'fri';
+  if (dow === 6) return 'sat';
+  return 'rest';
+}
+
+function getDefaultTasksForDay(dayIdx) {
+  const dt = getDateForDay(dayIdx);
+  const wkKey = getWorkoutKeyForDate(dt);
+  const wkMap = {
+    tue: { label: 'Tập buổi Thứ 3 (35p Thân dưới & Bụng)', sub: '12:45–13:20 (hoặc 12:00–12:30 trước bữa trưa) • 3 hiệp không dụng cụ' },
+    fri: { label: 'Tập buổi Thứ 6 (35p Toàn thân & Đốt mỡ)', sub: '12:45–13:20 • 3 hiệp liên hoàn giúp săn dáng & giảm mỡ' },
+    sat: { label: 'Tập chiều Thứ 7 (45p Pilates & Giãn cơ sâu)', sub: '30p siết cơ lõi + 15p giãn cổ vai gáy thanh thoát' },
+    rest: { label: 'Giãn cơ mở vai – cổ 10 phút', sub: 'Thực hiện trong 30p rảnh buổi tối + gác chân lên tường xả mỏi' }
+  };
+  const sleepTime = dayIdx >= 15 ? '22:45' : '23:00';
+  return [
+    { id: 't1', label: 'Uống đủ 1,8 – 2 lít nước lọc', sub: '300ml sáng dậy + 500ml ca sáng + 500ml ca chiều + phần còn lại trước 21h' },
+    { id: 't2', label: 'Ăn 1 quả chuối & không ăn vặt mặn', sub: 'Giảm chan nước kho mặn; thứ tự ăn Rau → Đạm → Cơm' },
+    { id: 't3', label: 'Massage giảm sưng mặt 3 phút buổi sáng', sub: 'Vuốt nhẹ khi da còn ẩm toner/SRM, tránh vùng mụn viêm' },
+    { id: 't4', label: 'Tẩy trang + rửa mặt kỹ ngay khi đi học về', sub: 'Thoa kem dưỡng Ohui thật mỏng ở má khô, tránh bí vùng chữ T' },
+    { id: 't5', label: 'Chăm sóc tóc nhuộm (gội nước mát / dưỡng ngọn)', sub: 'Không vò khăn mạnh; ủ ngọn tóc 2 lần/tuần cách chân tóc 5–7cm' },
+    { id: 't6', label: wkMap[wkKey].label, sub: wkMap[wkKey].sub },
+    { id: 't7', label: 'Học tối tập trung (Pomodoro 45p học – 10p nghỉ)', sub: '19:30–22:00 • Cất điện thoại ngoài tầm tay, làm môn khó trước' },
+    { id: 't8', label: `Tắt màn hình trước 22:30 & ngủ trước ${sleepTime}`, sub: 'Giảm thâm mắt và hạ viêm mụn rõ rệt sau 2 tuần' }
+  ];
+}
+
+function getDayData(dayIdx) {
+  if (!state.days[dayIdx]) {
+    state.days[dayIdx] = {
+      water: 0,
+      checked: {},
+      customTasks: [],
+      expenses: [],
+      moods: [],
+      journal: '',
+      pomoDone: 0,
+      pinnedAdjustment: null
+    };
+  }
+  return state.days[dayIdx];
+}
+
+function calcDayProgress(dayIdx) {
+  const data = state.days[dayIdx];
+  const baseTasks = getDefaultTasksForDay(dayIdx);
+  const custom = data ? (data.customTasks || []) : [];
+  const total = baseTasks.length + custom.length;
+  if (!data || total === 0) return { done: 0, total, pct: 0 };
+  let done = 0;
+  baseTasks.forEach(t => { if (data.checked && data.checked[t.id]) done++; });
+  custom.forEach(t => { if (t.done) done++; });
+  return { done, total, pct: Math.round((done / total) * 100) };
+}
+
+function calcStreak() {
+  let streak = 0;
+  for (let d = state.selectedDay; d >= 1; d--) {
+    const p = calcDayProgress(d);
+    if (p.pct >= 60) streak++;
+    else if (d < state.selectedDay) break;
+  }
+  return streak;
+}
+
+function calcTodayDayIndex() {
+  const parts = state.startDate.split('-').map(Number);
+  const start = new Date(parts[0], parts[1] - 1, parts[2]);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.floor((today - start) / 86400000) + 1;
+  return diff;
+}
+
+/* Theme & Starfield */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme === 'galaxy' ? 'galaxy' : 'dreamy');
+  document.getElementById('themeToggleBtn').textContent = state.theme === 'galaxy' ? '🌸 Mộng Mơ' : '🌙 Ngân Hà';
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'galaxy' ? 'dreamy' : 'galaxy';
+  saveState();
+  applyTheme();
+  initStarfield();
+}
+
+function setTheme(t) {
+  state.theme = t;
+  saveState();
+  applyTheme();
+  initStarfield();
+  showToast(t === 'galaxy' ? 'Đã bật giao diện Ngân Hà Hồng ✨' : 'Đã bật giao diện Hồng Mộng Mơ 🌸');
+}
+
+/* Animated Canvas Starfield matching reference images */
+let stars = [];
+let starAnimId = null;
+function initStarfield() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+  resize();
+  window.onresize = resize;
+
+  const isGalaxy = state.theme === 'galaxy';
+  const count = isGalaxy ? 85 : 42;
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: isGalaxy ? (Math.random() * 1.9 + 0.5) : (Math.random() * 6 + 3),
+    type: isGalaxy ? (Math.random() > 0.78 ? 'sparkle' : 'dot') : (Math.random() > 0.45 ? 'star5' : 'dot'),
+    phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * 0.02 + 0.008,
+    drift: (Math.random() - 0.5) * 0.12
+  }));
+
+  if (starAnimId) cancelAnimationFrame(starAnimId);
+  function drawStar5(cx, cy, outerR, innerR, alpha) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.translate(cx, cy);
+    for (let i = 0; i < 5; i++) {
+      ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * outerR, -Math.sin((18 + i * 72) * Math.PI / 180) * outerR);
+      ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * innerR, -Math.sin((54 + i * 72) * Math.PI / 180) * innerR);
+    }
+    ctx.closePath();
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+    ctx.restore();
+  }
+  function drawSparkle4(cx, cy, size, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = `rgba(255, 245, 250, ${alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(0, -size);
+    ctx.quadraticCurveTo(0, 0, size, 0);
+    ctx.quadraticCurveTo(0, 0, 0, size);
+    ctx.quadraticCurveTo(0, 0, -size, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -size);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+      s.phase += s.speed;
+      s.y -= 0.06;
+      s.x += s.drift;
+      if (s.y < -15) s.y = canvas.height + 15;
+      if (s.x < -15) s.x = canvas.width + 15;
+      if (s.x > canvas.width + 15) s.x = -15;
+      const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+      if (s.type === 'star5') {
+        drawStar5(s.x, s.y, s.r, s.r * 0.44, alpha * 0.72);
+      } else if (s.type === 'sparkle') {
+        drawSparkle4(s.x, s.y, s.r * 4.2, alpha);
+      } else {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+        ctx.fill();
+      }
+    }
+    starAnimId = requestAnimationFrame(render);
+  }
+  render();
+}
+
+function sparkleBurst(ev) {
+  const x = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
+  const y = ev && ev.clientY ? ev.clientY : window.innerHeight / 2;
+  const symbols = ['✨', '⭐', '🌸', '💖'];
+  for (let i = 0; i < 6; i++) {
+    const el = document.createElement('span');
+    el.className = 'sparkle-particle';
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+    const dist = 34 + Math.random() * 26;
+    el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 750);
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+/* Rendering Everything */
+function renderAll() {
+  applyTheme();
+  renderDayStrip();
+  renderTodayTab();
+  renderWorkoutTab();
+  renderCareTab();
+  renderAskTab();
+}
+
+function renderDayStrip() {
+  const strip = document.getElementById('dayStrip');
+  const todayIdx = calcTodayDayIndex();
+  const selDt = getDateForDay(state.selectedDay);
+  const isActualToday = state.selectedDay === todayIdx;
+  document.getElementById('selectedDateLabel').textContent =
+    `Ngày ${state.selectedDay}/30 • ${formatDateFull(selDt)}${isActualToday ? ' (Hôm nay)' : ''}`;
+  document.getElementById('headerSubtitle').textContent =
+    `Ngày ${state.selectedDay}/30 • ${formatDateShort(selDt)} • Mục tiêu gọn mặt & da sáng`;
+
+  strip.innerHTML = '';
+  for (let d = 1; d <= 30; d++) {
+    const dt = getDateForDay(d);
+    const prog = calcDayProgress(d);
+    const chip = document.createElement('button');
+    chip.className = 'day-chip';
+    if (d === state.selectedDay) chip.classList.add('active');
+    if (d === todayIdx) chip.classList.add('is-today');
+    if (prog.pct >= 80) chip.classList.add('done');
+    else if (prog.pct > 0) chip.classList.add('has-progress');
+
+    chip.innerHTML = `
+      <span class="d-num">N${d} • ${DAYS_SHORT[dt.getDay()]}</span>
+      <span class="d-date">${formatDateShort(dt)}</span>
+      <span class="d-dot"></span>
+    `;
+    chip.onclick = () => selectDay(d);
+    strip.appendChild(chip);
+  }
+
+  // Smooth scroll active chip into view
+  setTimeout(() => {
+    const activeChip = strip.querySelector('.day-chip.active');
+    if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, 40);
+}
+
+function selectDay(dayIdx) {
+  state.selectedDay = Math.max(1, Math.min(30, dayIdx));
+  saveState();
+  renderAll();
+}
+
+function renderTodayTab() {
+  const dayIdx = state.selectedDay;
+  const data = getDayData(dayIdx);
+  const dt = getDateForDay(dayIdx);
+  const wkKey = getWorkoutKeyForDate(dt);
+
+  // Pinned adjustment
+  const pinBox = document.getElementById('pinnedContainer');
+  if (data.pinnedAdjustment) {
+    pinBox.innerHTML = `
+      <div class="pinned-card">
+        <div class="pinned-header">
+          <span>📌 Điều chỉnh riêng cho ngày ${formatDateShort(dt)}</span>
+          <button class="btn-clear-pin" onclick="clearPin()">Gỡ ghim ✕</button>
+        </div>
+        <div class="pinned-text">${escapeHtml(data.pinnedAdjustment)}</div>
+      </div>
+    `;
+  } else {
+    pinBox.innerHTML = '';
+  }
+
+  // Progress Ring
+  const prog = calcDayProgress(dayIdx);
+  const circ = 263.89;
+  document.getElementById('progressRing').style.strokeDashoffset = circ * (1 - prog.pct / 100);
+  document.getElementById('progressPct').textContent = `${prog.pct}%`;
+
+  const weekIdx = Math.min(3, Math.floor((dayIdx - 1) / 7));
+  document.getElementById('weekTag').textContent = WEEK_INFO[weekIdx].tag;
+  document.getElementById('weekFocusText').textContent = WEEK_INFO[weekIdx].focus;
+  document.getElementById('streakPill').textContent = `🔥 Chuỗi: ${calcStreak()} ngày`;
+  const wkShortLabel = { tue: '💪 T3: 35p Thân dưới', fri: '🔥 T6: 35p Toàn thân', sat: '✨ T7: 45p Pilates', rest: '🧘‍♀️ Giãn cơ 10p' };
+  document.getElementById('workoutDayPill').textContent = wkShortLabel[wkKey];
+
+  // Water
+  const wPct = Math.min(100, Math.round((data.water / 2000) * 100));
+  document.getElementById('waterFill').style.height = `${wPct}%`;
+  document.getElementById('waterAmount').textContent = `${data.water} ml`;
+  document.getElementById('waterBadge').textContent = `${data.water} / 2000 ml`;
+  document.getElementById('waterHint').textContent = data.water >= 1800
+    ? '🎉 Đã đạt chuẩn xả tích nước hôm nay!'
+    : `Còn thiếu ${Math.max(0, 1800 - data.water)}ml để đạt mốc 1,8L`;
+
+  // Checklist
+  const baseTasks = getDefaultTasksForDay(dayIdx);
+  const listEl = document.getElementById('checklistContainer');
+  listEl.innerHTML = '';
+  document.getElementById('checkCountBadge').textContent = `${prog.done}/${prog.total} việc`;
+
+  baseTasks.forEach(t => {
+    const isChecked = !!data.checked[t.id];
+    const row = document.createElement('div');
+    row.className = 'check-item' + (isChecked ? ' checked' : '');
+    row.innerHTML = `
+      <div class="check-box">${isChecked ? '✓' : ''}</div>
+      <div class="check-body">
+        <div class="check-title">${t.label}</div>
+        <div class="check-sub">${t.sub}</div>
+      </div>
+    `;
+    row.onclick = (e) => toggleBaseTask(t.id, e);
+    listEl.appendChild(row);
+  });
+
+  (data.customTasks || []).forEach((ct, idx) => {
+    const row = document.createElement('div');
+    row.className = 'check-item' + (ct.done ? ' checked' : '');
+    row.innerHTML = `
+      <div class="check-box">${ct.done ? '✓' : ''}</div>
+      <div class="check-body">
+        <div class="check-title">${escapeHtml(ct.label)}</div>
+        <div class="check-sub">Việc tự thêm cho ngày ${formatDateShort(dt)}</div>
+      </div>
+      <button class="del-task-btn" onclick="deleteCustomTask(${idx}, event)">✕</button>
+    `;
+    row.onclick = (e) => {
+      if (e.target.classList.contains('del-task-btn')) return;
+      toggleCustomTask(idx, e);
+    };
+    listEl.appendChild(row);
+  });
+
+  // Timeline
+  const tlEl = document.getElementById('timelineContainer');
+  document.getElementById('toggleTlBtn').textContent = state.timelineCollapsed ? 'Mở rộng' : 'Thu gọn';
+  tlEl.style.display = state.timelineCollapsed ? 'none' : 'flex';
+  const noonText = (wkKey === 'tue' || wkKey === 'fri')
+    ? 'Ăn cơm nhà gọn rồi nghỉ 45p → Tập 12:45–13:20 (hoặc tập 12:00–12:30 rồi ăn)'
+    : (wkKey === 'sat' ? 'Nghỉ trưa thoải mái → Chiều tập 45p Pilates & Giãn cơ sâu' : 'Ăn cơm gia đình (Rau → Đạm → Cơm) → Nghỉ trưa 20–30 phút');
+  const sleepGoal = dayIdx >= 15 ? '22:45' : '23:00';
+  const schedule = [
+    ['06:20–06:50', 'Uống 300ml nước → Rửa mặt mát & Massage 3p → Skincare sáng + KCN', 'Rót sẵn cốc nước từ tối hôm trước.'],
+    ['07:00–11:30', 'Học buổi sáng (mang bình 500–600ml uống hết trước trưa)', 'Không chống tay lên cằm khi nghe giảng.'],
+    ['11:30–13:30', noonText, 'Hạn chế chan nước kho mặn, ăn vừa no 80%.'],
+    ['13:30–17:30', 'Học buổi chiều + ăn 1 quả chuối xế chiều + uống 500ml nước', 'Chuối bổ sung kali cắt cơn thèm snack mặn.'],
+    ['17:30–19:30', 'Về nhà tẩy trang + rửa mặt ngay → Tắm gội nước mát → Ăn tối', 'Gỡ KCN/makeup sớm giúp da chữ T thông thoáng.'],
+    ['19:30–22:00', 'Học tối tập trung Pomodoro 45p học – 10p nghỉ', 'Để điện thoại ngoài tầm tay trong 45 phút học.'],
+    ['22:00–22:30', '30 phút cho bản thân: giãn cơ 10p, dưỡng da/ủ tóc, soạn đồ', 'Hạn chế uống nhiều nước sau 21h để tránh bọng mắt.'],
+    ['22:30–' + sleepGoal, 'Tắt màn hình hoàn toàn, thả lỏng mắt & đi ngủ', 'Ngủ đủ giúp thâm mắt và mụn viêm dịu rất nhanh.']
+  ];
+  tlEl.innerHTML = schedule.map(s => `
+    <div class="tl-row">
+      <div class="tl-time">${s[0]}</div>
+      <div class="tl-desc"><strong>${s[1]}</strong><span class="tl-note">${s[2]}</span></div>
+    </div>
+  `).join('');
+
+  // Journal & Moods
+  const moodWrap = document.getElementById('moodTagGroup');
+  moodWrap.innerHTML = MOOD_TAGS.map(m => `
+    <button class="mood-tag ${(data.moods || []).includes(m) ? 'active' : ''}" onclick="toggleMood('${m}')">${m}</button>
+  `).join('');
+  const noteEl = document.getElementById('journalNote');
+  if (noteEl.value !== (data.journal || '')) noteEl.value = data.journal || '';
+  noteEl.oninput = () => {
+    getDayData(state.selectedDay).journal = noteEl.value;
+    saveState();
+  };
+}
+
+function addWater(delta, ev) {
+  const data = getDayData(state.selectedDay);
+  data.water = Math.max(0, Math.min(3500, (data.water || 0) + delta));
+  if (data.water >= 1800 && !data.checked['t1']) {
+    data.checked['t1'] = true;
+    showToast('🎉 Đạt 1.800ml! Đã tự tích hoàn thành mục tiêu nước!');
+    if (ev) sparkleBurst(ev);
+  }
+  saveState();
+  renderAll();
+}
+
+function toggleBaseTask(id, ev) {
+  const data = getDayData(state.selectedDay);
+  data.checked[id] = !data.checked[id];
+  if (data.checked[id] && ev) sparkleBurst(ev);
+  saveState();
+  renderAll();
+}
+
+function addCustomTask() {
+  const inp = document.getElementById('customTaskInput');
+  const val = inp.value.trim();
+  if (!val) return;
+  const data = getDayData(state.selectedDay);
+  data.customTasks.push({ label: val, done: false });
+  inp.value = '';
+  saveState();
+  renderAll();
+  showToast('Đã thêm việc mới ✨');
+}
+
+function toggleCustomTask(idx, ev) {
+  const data = getDayData(state.selectedDay);
+  data.customTasks[idx].done = !data.customTasks[idx].done;
+  if (data.customTasks[idx].done && ev) sparkleBurst(ev);
+  saveState();
+  renderAll();
+}
+
+function deleteCustomTask(idx, ev) {
+  ev.stopPropagation();
+  const data = getDayData(state.selectedDay);
+  data.customTasks.splice(idx, 1);
+  saveState();
+  renderAll();
+}
+
+function toggleTimeline() {
+  state.timelineCollapsed = !state.timelineCollapsed;
+  saveState();
+  renderTodayTab();
+}
+
+function toggleMood(m) {
+  const data = getDayData(state.selectedDay);
+  data.moods = data.moods || [];
+  const i = data.moods.indexOf(m);
+  if (i >= 0) data.moods.splice(i, 1);
+  else data.moods.push(m);
+  saveState();
+  renderTodayTab();
+}
+
+function clearPin() {
+  getDayData(state.selectedDay).pinnedAdjustment = null;
+  saveState();
+  renderTodayTab();
+  showToast('Đã gỡ ghim điều chỉnh');
+}
+
+/* TAB 2: WORKOUT & TIMER */
+let activeWorkoutView = null;
+function renderWorkoutTab() {
+  const dt = getDateForDay(state.selectedDay);
+  const autoKey = getWorkoutKeyForDate(dt);
+  if (!activeWorkoutView) activeWorkoutView = autoKey;
+  document.getElementById('todayWkHint').textContent = `Ngày ${state.selectedDay} (${DAYS_SHORT[dt.getDay()]})`;
+  document.getElementById('pomoCountBadge').textContent = `${getDayData(state.selectedDay).pomoDone || 0} phiên học`;
+  selectWorkoutView(autoKey, false);
+}
+
+function selectWorkoutView(key, isManual = true) {
+  activeWorkoutView = key;
+  ['tue', 'fri', 'sat', 'rest'].forEach(k => {
+    document.getElementById('wkBtn-' + k).classList.toggle('active', k === key);
+  });
+  const wk = WORKOUTS[key];
+  const box = document.getElementById('workoutListContainer');
+  box.innerHTML = `
+    <div class="guide-block" style="margin-bottom:10px;">
+      <strong>${wk.title}</strong><br>${wk.note}
+    </div>
+    ${wk.items.map(it => `
+      <div class="ex-card">
+        <div>
+          <div class="ex-name">${it.name} <span style="color:var(--accent); font-size:0.78rem;">• ${it.reps}</span></div>
+          <div class="ex-meta">${it.tip}</div>
+        </div>
+        ${it.timer ? `<button class="mini-pill" onclick="setTimer(${it.timer}, '${it.name}'); window.scrollTo({top:0,behavior:'smooth'});">⏱️ ${it.timer}s</button>` : ''}
+      </div>
+    `).join('')}
+  `;
+}
+
+// Offline Web Audio Chime
+let timerSeconds = 180;
+let timerInitial = 180;
+let timerInterval = null;
+let timerIsPomo = false;
+
+function playGentleChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.18 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.18);
+      osc.stop(ctx.currentTime + i * 0.18 + 0.6);
+    });
+  } catch (e) {}
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+  document.getElementById('timerClock').textContent = `${m}:${s}`;
+}
+
+function setTimer(sec, label, isPomo = false) {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = sec;
+  timerInitial = sec;
+  timerIsPomo = isPomo;
+  document.getElementById('timerModeLabel').textContent = label;
+  document.getElementById('timerStartBtn').textContent = '▶ Bắt đầu';
+  updateTimerDisplay();
+}
+
+function toggleTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('timerStartBtn').textContent = '▶ Tiếp tục';
+    return;
+  }
+  document.getElementById('timerStartBtn').textContent = '⏸ Tạm dừng';
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay();
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timerStartBtn').textContent = '▶ Bắt đầu';
+      playGentleChime();
+      if (timerIsPomo) {
+        const d = getDayData(state.selectedDay);
+        d.pomoDone = (d.pomoDone || 0) + 1;
+        d.checked['t7'] = true;
+        saveState();
+        renderAll();
+        showToast('🎉 Xong 1 phiên học 45p! Nghỉ 10 phút nhé!');
+      } else {
+        showToast('✨ Hết giờ! Làm tốt lắm!');
+      }
+      timerSeconds = timerInitial;
+      updateTimerDisplay();
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSeconds = timerInitial;
+  document.getElementById('timerStartBtn').textContent = '▶ Bắt đầu';
+  updateTimerDisplay();
+}
+
+/* TAB 3: CARE & BUDGET */
+function formatVND(num) {
+  return num.toLocaleString('vi-VN') + 'đ';
+}
+
+function renderCareTab() {
+  const data = getDayData(state.selectedDay);
+  const todaySpent = (data.expenses || []).reduce((s, e) => s + e.amount, 0);
+  const todayLeft = 20000 - todaySpent;
+
+  let totalSpent30 = 0;
+  for (let d = 1; d <= 30; d++) {
+    if (state.days[d] && state.days[d].expenses) {
+      totalSpent30 += state.days[d].expenses.reduce((s, e) => s + e.amount, 0);
+    }
+  }
+  const monthLeft = 600000 - totalSpent30;
+
+  const leftEl = document.getElementById('budgetTodayLeft');
+  leftEl.textContent = formatVND(todayLeft);
+  leftEl.style.color = todayLeft < 0 ? 'var(--danger)' : 'var(--accent)';
+
+  const monthEl = document.getElementById('budgetMonthSaved');
+  monthEl.textContent = formatVND(monthLeft);
+  monthEl.style.color = monthLeft < 0 ? 'var(--danger)' : 'var(--success)';
+
+  const list = document.getElementById('expenseList');
+  if (!data.expenses || data.expenses.length === 0) {
+    list.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px;">Chưa có khoản chi nào trong Ngày ${state.selectedDay} (đang dư trọn 20.000đ ✨)</div>`;
+  } else {
+    list.innerHTML = data.expenses.map((ex, i) => `
+      <div class="expense-item">
+        <span><strong>${escapeHtml(ex.name)}</strong></span>
+        <span style="display:flex; align-items:center; gap:8px;">
+          <strong style="color:var(--accent);">${formatVND(ex.amount)}</strong>
+          <button class="del-task-btn" onclick="deleteExpense(${i})">✕</button>
+        </span>
+      </div>
+    `).join('');
+  }
+}
+
+function quickExpense(name, amount) {
+  const data = getDayData(state.selectedDay);
+  data.expenses.push({ name, amount });
+  saveState();
+  renderCareTab();
+  showToast(`Đã ghi: ${name} (${formatVND(amount)})`);
+}
+
+function addExpense() {
+  const nEl = document.getElementById('expName');
+  const aEl = document.getElementById('expAmt');
+  const name = nEl.value.trim();
+  const amt = parseInt(aEl.value, 10);
+  if (!name || isNaN(amt) || amt <= 0) {
+    showToast('Nhập đủ tên và số tiền nhé!');
+    return;
+  }
+  quickExpense(name, amt);
+  nEl.value = '';
+  aEl.value = '';
+}
+
+function deleteExpense(idx) {
+  getDayData(state.selectedDay).expenses.splice(idx, 1);
+  saveState();
+  renderCareTab();
+}
+
+/* TAB 4: SMART OFFLINE DAILY ADJUSTMENT ADVISOR */
+function renderAskTab() {
+  const dt = getDateForDay(state.selectedDay);
+  document.getElementById('askDateBadge').textContent = `Ngày ${state.selectedDay} • ${formatDateShort(dt)}`;
+
+  const feed = document.getElementById('chatFeed');
+  if (!state.chatHistory || state.chatHistory.length === 0) {
+    feed.innerHTML = `
+      <div class="msg bot">Chào bạn ✨ Mình đã nắm rõ hồ sơ (1m60 • 52kg • da hỗn hợp dầu chữ T • lịch tập T3/T6/T7 • ngân sách 20k/ngày).
+
+Nếu ngày ${formatDateShort(dt)} có bất kỳ xáo trộn nào, cứ chọn nhanh nút phía trên hoặc nhắn vào đây để mình điều chỉnh lại kế hoạch ngay nhé!</div>
+    `;
+    return;
+  }
+
+  feed.innerHTML = state.chatHistory.map((m, idx) => {
+    if (m.role === 'user') {
+      return `<div class="msg user">${escapeHtml(m.text)}</div>`;
+    }
+    return `
+      <div class="msg bot">
+        ${escapeHtml(m.text)}
+        <div class="pin-action-row">
+          <button class="mini-pill" onclick="pinAdjustment(${idx})">📌 Ghim vào Ngày ${state.selectedDay} (${formatDateShort(dt)})</button>
+          ${m.quickTask ? `<button class="mini-pill" onclick="addSuggestedTask(${idx})">➕ Thêm vào Checklist</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function generateSmartAdjustment(question) {
+  const q = question.toLowerCase();
+  const dayIdx = state.selectedDay;
+  const dt = getDateForDay(dayIdx);
+  const data = getDayData(dayIdx);
+  const wkKey = getWorkoutKeyForDate(dt);
+  const waterNeed = Math.max(0, 1800 - (data.water || 0));
+  const dateStr = formatDateShort(dt);
+
+  let answer = '';
+  let pinText = '';
+  let quickTask = '';
+
+  if (q.includes('mặn') || q.includes('snack') || q.includes('chiên') || q.includes('trà sữa') || q.includes('ngọt') || q.includes('lỡ ăn')) {
+    answer = `Không sao đâu, 1 bữa lỡ ăn không phá công sức cả tuần! Đây là phương án xả tích nước & hạ đường huyết ngay cho ngày ${dateStr}:\n\n` +
+      `1. Uống nước rải đều ngay: Hiện bạn đã uống ${data.water}ml → bổ sung thêm khoảng ${Math.max(400, waterNeed)}ml chia từng ngụm nhỏ (dừng uống nhiều sau 21:00).\n` +
+      `2. Bổ sung Kali ngay: Ăn 1 quả chuối (hoặc dưa chuột) để cân bằng lượng muối dư.\n` +
+      `3. Bữa tối gia đình: Ăn nhiều rau luộc + đạm nạc, giảm nửa bát cơm và KHÔNG chấm thêm nước mắm/tương.\n` +
+      `4. Sáng mai dậy: Uống 300ml nước ấm + massage gọn mặt 3 phút kỹ hơn một chút để xả bọng mặt.`;
+    pinText = `Chữa cháy lỡ ăn mặn/đồ chiên:\n• Uống bù nước rải đều (ngưng uống nhiều sau 21h)\n• Ăn 1 quả chuối + bữa tối không chấm nước mắm, giảm 1/2 cơm\n• Sáng mai massage giảm sưng mặt đủ 3 phút`;
+    quickTask = 'Chữa cháy ăn mặn: Bữa tối ăn nhạt, tăng rau xanh & 1 quả chuối';
+  } else if (q.includes('muộn') || q.includes('bận') || q.includes('nhiều bài') || q.includes('kiểm tra') || q.includes('thi')) {
+    answer = `Ngày ${dateStr} bận bài tập thì mình ưu tiên giữ 3 việc "cốt lõi nhất" để bạn không bị kiệt sức mà vẫn ngủ kịp giờ:\n\n` +
+      `1. Tẩy trang + rửa mặt thật nhanh ngay khi về (mất 3 phút) để da không bí mụn trong lúc ngồi học.\n` +
+      `2. Chuyển bài tập hôm nay xuống bản rút gọn: chỉ cần 5 phút giãn vai – cổ giữa giờ nghỉ Pomodoro.\n` +
+      `3. Học theo khối tập trung 45p/10p, làm xong bài bắt buộc trước rồi chốt nghỉ chậm nhất 23:15 (cắt lướt điện thoại hoàn toàn).`;
+    pinText = `Lịch rút gọn ngày bận học:\n• Tẩy trang + SRM ngay khi về (3p)\n• Đổi tập thành 5p giãn vai–cổ giữa giờ học\n• Học 45/10 không điện thoại, ngủ chậm nhất 23:15`;
+    quickTask = 'Ngày bận: Giãn cơ vai-cổ 5p giữa giờ nghỉ Pomodoro';
+  } else if (q.includes('mệt') || q.includes('đau') || q.includes('kỳ') || q.includes('rụng dâu') || q.includes('không tập') || q.includes('nghỉ tập')) {
+    const isMainDay = (wkKey === 'tue' || wkKey === 'fri' || wkKey === 'sat');
+    answer = `Cơ thể báo mệt thì nghỉ hồi phục thông minh sẽ hiệu quả hơn cố ép tập!\n\n` +
+      `1. ${isMainDay ? 'Đổi buổi tập chính hôm nay sang 10 phút giãn cơ nhẹ nhàng & gác chân lên tường (Legs Up the Wall).' : 'Hôm nay vốn là ngày giãn cơ nhẹ, bạn chỉ cần đi lại thả lỏng 5 phút là đủ.'}\n` +
+      `2. Nếu là ngày đèn đỏ / mệt mỏi: uống nước ấm, giữ ấm bụng, không tập gập bụng nặng và có thể dời buổi tập chính sang chiều Chủ Nhật (hoặc ngày rảnh kế tiếp).\n` +
+      `3. Ưu tiên ngủ sớm lúc 22:30 để cơ thể tự hồi phục và đẹp da.`;
+    pinText = `Chế độ hồi phục dịu nhẹ:\n• Thay buổi tập bằng 5–10p giãn cơ nhẹ & gác chân lên tường\n• Uống nước ấm đủ 1,8L, ngủ sớm lúc 22:30`;
+    quickTask = 'Hồi phục: 10p giãn cơ nhẹ + gác chân lên tường trước khi ngủ';
+  } else if (q.includes('mụn') || q.includes('sưng') || q.includes('đỏ') || q.includes('ngứa') || q.includes('da')) {
+    answer = `Khi da xuất hiện mụn viêm mới hoặc sáng ngủ dậy mặt hơi sưng (${dateStr}), xử lý tối giản theo 4 bước:\n\n` +
+      `1. Tuyệt đối KHÔNG nặn hay sờ tay lên nốt mụn; lúc massage mặt sáng hãy né hoàn toàn khu vực mụn đỏ.\n` +
+      `2. Tối nay làm sạch dịu nhẹ (tẩy trang bông mềm + SRM) → vỗ toner → chấm riêng điểm mụn viêm (Benzoyl Peroxide 2,5% nếu có).\n` +
+      `3. Tạm ngưng bôi kem dưỡng Ohui lên toàn bộ vùng chữ T và quanh nốt mụn, chỉ chấm mỏng vùng má khô.\n` +
+      `4. Thay vỏ gối tối nay và uống đủ ${waterNeed > 0 ? 'thêm ' + waterNeed + 'ml nước' : 'nước lọc'} + ngủ trước 22:45 để hạ phản ứng viêm.`;
+    pinText = `Cấp cứu mụn viêm & sưng mặt:\n• Không nặn mụn, tránh massage đè lên nốt viêm\n• Chỉ bôi dưỡng Ohui ở má khô, chấm mụn riêng nốt đỏ\n• Thay vỏ gối tối nay & ngủ trước 22:45`;
+    quickTask = 'Thay vỏ gối sạch & tránh bôi kem dưỡng vùng mụn viêm';
+  } else if (q.includes('quên uống nước') || q.includes('thiếu nước') || q.includes('uống nước')) {
+    answer = `Hiện tại ngày ${dateStr} bạn đang ghi nhận ${data.water}ml nước (cần thêm khoảng ${waterNeed}ml để chạm mốc 1,8L).\n\n` +
+      `Cách uống bù không gây sưng mắt sáng mai:\n` +
+      `• KHÔNG tu 1 lần 500–700ml (thận sẽ thải ra ngay mà tế bào không kịp giữ ẩm).\n` +
+      `• Chia đều mỗi 30–40 phút uống 150–200ml từ giờ đến 20:30.\n` +
+      `• Sau 21:00 chỉ nhấp môi nếu khát, không uống nhiều trước giờ ngủ.`;
+    pinText = `Uống bù nước thông minh:\n• Chia nhỏ 150–200ml mỗi 35 phút từ giờ đến 20:30\n• Hạn chế uống nhiều sau 21:00 để tránh bọng mắt`;
+    quickTask = 'Chia nhỏ uống bù 200ml mỗi 35 phút trước 20:30';
+  } else if (q.includes('đi chơi') || q.includes('ăn ngoài') || q.includes('tiệc') || q.includes('bạn')) {
+    answer = `Đi chơi ăn ngoài cùng bạn vẫn giữ dáng & đẹp da bình thường với 3 mẹo nhanh:\n\n` +
+      `1. Chọn món: Ưu tiên đồ nướng ít sốt, lẩu thanh, gỏi cuốn/bún thịt nướng ít nước mắm, hoặc chọn trà ít đường/không đường thay trà sữa nhiều kem muối.\n` +
+      `2. Ăn 1 quả chuối hoặc uống 1 cốc nước lọc trước khi đi để không bị đói quá mà gọi nhiều đồ chiên.\n` +
+      `3. Về nhà dù hơi muộn vẫn nhớ tẩy trang thật kỹ lớp KCN/makeup rồi mới đi ngủ nhé!`;
+    pinText = `Đi chơi ăn ngoài thông minh:\n• Uống 1 cốc nước trước khi đi, chọn đồ ít sốt/ít đường\n• Về nhà tẩy trang + rửa mặt thật kỹ trước khi ngủ`;
+    quickTask = 'Ăn ngoài: Uống 1 cốc nước trước bữa & tẩy trang kỹ khi về';
+  } else if (q.includes('thức khuya') || q.includes('mất ngủ') || q.includes('khó ngủ') || q.includes('quầng thâm')) {
+    answer = `Nếu tối ${dateStr} lỡ thức khuya quá 23h hoặc khó ngủ, đây là cách "cứu" quầng thâm mắt và giữ năng lượng ngày mai:\n\n` +
+      `1. Tối nay: Đặt điện thoại xa giường, hít sâu 4 giây – giữ 4 giây – thở chậm 6 giây trong 2 phút để hạ nhịp tim.\n` +
+      `2. Sáng mai dậy: Bọc 1 chiếc thìa inox mát (hoặc khăn lạnh sạch) áp nhẹ dưới bầu mắt 30 giây, sau đó massage mặt 3 phút & uống ngay 300ml nước.\n` +
+      `3. Trưa mai nhớ chợp mắt 15–20 phút để tối mai kéo giờ ngủ về lại 22:45.`;
+    pinText = `Cứu quầng thâm khi lỡ ngủ muộn:\n• Thở 4-4-6 trong 2 phút để dễ ngủ sâu\n• Sáng mai chườm mát bầu mắt 30s + uống 300ml nước\n• Trưa mai ngủ ngắn 20p để tối mai ngủ sớm lại`;
+    quickTask = 'Sáng mai chườm mát bầu mắt 30s + trưa ngủ bù 20p';
+  } else if (q.includes('20k') || q.includes('tiền') || q.includes('ngân sách') || q.includes('tiêu lố') || q.includes('hết tiền')) {
+    const spent = (data.expenses || []).reduce((s, e) => s + e.amount, 0);
+    answer = `Hôm nay bạn đã ghi chi ${formatVND(spent)}. Ngân sách 20k/ngày thực chất là quỹ linh hoạt 600k/tháng:\n\n` +
+      `1. Nếu khoản vừa chi là mua đồ dùng cả tháng (như chuối 1 nải, bông tẩy trang, chấm mụn, ủ tóc) thì đó là đầu tư dùng nhiều ngày — hoàn toàn bình thường!\n` +
+      `2. Nếu lỡ tiêu vặt: chỉ cần 2 ngày tới ăn hoàn toàn cơm nhà & đồ có sẵn (0đ chi tiêu) là bảng ngân sách tháng lại xanh mượt ngay.\n` +
+      `3. Nhớ kiểm tra ô "Tiền dư tích lũy 30 ngày" ở Tab Da & 20k để nhìn tổng thể cả tháng nhé.`;
+    pinText = `Cân đối ngân sách 20k/ngày:\n• 2 ngày tới ưu tiên 0đ ăn vặt, dùng cơm nhà & đồ có sẵn để bù quỹ tháng`;
+    quickTask = 'Ngày mai thử thách 0đ ăn vặt để bù quỹ tháng';
+  } else {
+    answer = `Mình đã ghi nhận thay đổi của bạn cho ngày ${dateStr} (hiện đã uống ${data.water}ml nước, hoàn thành ${calcDayProgress(dayIdx).pct}% checklist):\n\n` +
+      `1. Nguyên tắc "Không bỏ hẳn — chỉ giảm phiên bản": Khi lịch xáo trộn, hãy giữ lại ít nhất 3 mỏ neo tối thiểu: uống đủ nước trước 21h, tẩy trang sạch trước khi ngủ và 5 phút giãn cơ.\n` +
+      `2. Ghi chú lại sự thay đổi vào ô Nhật ký cuối ngày để theo dõi xem nó ảnh hưởng đến da hay giấc ngủ không.\n` +
+      `3. Ngày mai chỉ cần quay lại đúng nhịp cũ mà không cần tự phạt hay ép tập bù quá sức nhé!`;
+    pinText = `Điều chỉnh linh hoạt ngày ${dateStr}:\n• Giữ 3 mỏ neo tối thiểu: Đủ nước trước 21h + Làm sạch da kỹ + 5p giãn cơ\n• Quay lại nhịp bình thường vào ngày mai`;
+    quickTask = 'Giữ 3 mỏ neo tối thiểu: Nước + Làm sạch da + 5p giãn cơ';
+  }
+
+  return { answer, pinText, quickTask };
+}
+
+function askPreset(text) {
+  document.getElementById('askInput').value = text;
+  handleAskSubmit();
+}
+
+function handleAskSubmit() {
+  const inp = document.getElementById('askInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+
+  const res = generateSmartAdjustment(text);
+  state.chatHistory.push({ role: 'user', text });
+  state.chatHistory.push({ role: 'bot', text: res.answer, pinText: res.pinText, quickTask: res.quickTask });
+  if (state.chatHistory.length > 30) state.chatHistory = state.chatHistory.slice(-30);
+  saveState();
+  renderAskTab();
+}
+
+function pinAdjustment(msgIdx) {
+  const m = state.chatHistory[msgIdx];
+  if (!m) return;
+  const data = getDayData(state.selectedDay);
+  data.pinnedAdjustment = m.pinText || m.text;
+  saveState();
+  renderTodayTab();
+  showToast(`📌 Đã ghim vào đầu Tab Hôm Nay (Ngày ${state.selectedDay})!`);
+}
+
+function addSuggestedTask(msgIdx) {
+  const m = state.chatHistory[msgIdx];
+  if (!m || !m.quickTask) return;
+  const data = getDayData(state.selectedDay);
+  data.customTasks.push({ label: m.quickTask, done: false });
+  saveState();
+  renderAll();
+  showToast('➕ Đã thêm vào Checklist hôm nay!');
+}
+
+/* Navigation & Modals */
+function switchTab(name) {
+  ['today', 'workout', 'care', 'ask'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === name);
+    document.getElementById('nav-' + t).classList.toggle('active', t === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openModal(id) {
+  if (id === 'calendarModal') renderCalendarGrid();
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function closeModalOnBg(ev, id) {
+  if (ev.target.id === id) closeModal(id);
+}
+
+function openSettings() {
+  document.getElementById('startDateInput').value = state.startDate;
+  openModal('settingsModal');
+}
+
+function updateStartDate(val) {
+  if (!val) return;
+  state.startDate = val;
+  saveState();
+  renderAll();
+  showToast('Đã cập nhật Ngày 1 thành ' + val);
+}
+
+function renderCalendarGrid() {
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+  for (let d = 1; d <= 30; d++) {
+    const dt = getDateForDay(d);
+    const p = calcDayProgress(d);
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell' + (d === state.selectedDay ? ' active' : '');
+    cell.innerHTML = `
+      <div class="c-d">Ngày ${d}</div>
+      <div class="c-dt">${formatDateShort(dt)}</div>
+      <div class="c-pct" style="color:${p.pct >= 80 ? 'var(--success)' : 'var(--text-muted)'}">${p.pct}%</div>
+    `;
+    cell.onclick = () => {
+      selectDay(d);
+      closeModal('calendarModal');
+    };
+    grid.appendChild(cell);
+  }
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `starlight_glowup_backup_${getTodayStr()}.json`;
+  a.click();
+  showToast('Đã xuất file sao lưu JSON ✨');
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      state = Object.assign(defaultState(), imported);
+      saveState();
+      renderAll();
+      initStarfield();
+      closeModal('settingsModal');
+      showToast('Khôi phục dữ liệu thành công ✨');
+    } catch (e) {
+      showToast('File sao lưu không hợp lệ!');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData() {
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ tiến độ 30 ngày để bắt đầu lại từ đầu không?')) return;
+  state = defaultState();
+  saveState();
+  renderAll();
+  initStarfield();
+  closeModal('settingsModal');
+  showToast('Đã làm mới hành trình 30 ngày 🌸');
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Auto-select actual today on first open if within 1..30
+const todayIdxInit = calcTodayDayIndex();
+if (todayIdxInit >= 1 && todayIdxInit <= 30) {
+  state.selectedDay = todayIdxInit;
+}
+
+initStarfield();
+renderAll();
+</script>
+</body>
+</html>
